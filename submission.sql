@@ -1,0 +1,40 @@
+-- Step 1 : get username of person who made post about EmptyStack 
+  --mainframe_override=# SELECT author,title, content
+                      -- FROM forum_posts
+                      -- WHERE date >= '2048-04-01'
+                      -- AND date < '2048-05-01';
+                      --AND content ILIKE '%emptystack%'
+                      -----this gave me the username "smart-money-44"
+--Step 2: : get last name:
+------mainframe_override=# SELECT last_name
+   -- mainframe_override-# FROM forum_accounts
+   -- mainframe_override-# WHERE username = 'smart-money-44"
+      ------LAST NAME: Steele
+--Step 3: find all other accounts with the same last name: 
+    ----mainframe_override=# SELECT username, first_name, last_name
+      -- mainframe_override-# FROM forum_accounts
+      -- mainframe_override-# WHERE last_name = 'Steele';
+      --  sharp-engine-57 | Andrew     | Steele
+      --   stinky-tofu-98  | Kevin      | Steele
+      --   smart-money-44  | Brad       | Steele
+--STEP 4/5: find accounts in EMPTYSTACK with same last name:
+          -- mainframe_override=# SELECT *
+          -- mainframe_override-# FROM emptystack_accounts
+          -- mainframe_override-# WHERE last_name = 'Steele';
+          --PERSON: Andrew Steele/ triple-cart-38/ password456
+--STEP 6: Find messages in emptystack that mentions project code:
+------mainframe_override=# SELECT "from", subject, body
+-- FROM emptystack_messages;
+----yes i manually scrolled lmao : your-boss-99 PROJECT TAXI: Deploy Project TAXI by end of week. We need this out ASAP.
+--STEP 7: get credentials:
+---------mainframe_override=# SELECT id
+      -- mainframe_override-# FROM emptystack_projects
+      -- mainframe_override-# WHERE code = 'TAXI';
+
+    -- mainframe_override=# SELECT username, password
+    -- mainframe_override-# FROM emptystack_accounts
+    -- mainframe_override-# WHERE username = 'your-boss-99';
+    
+    --Project ID : DczE0v2b
+
+      -- notagaincarter - password
